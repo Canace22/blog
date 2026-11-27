@@ -4,6 +4,56 @@
   
     
     <entry>
+      <title>Claude Agent Memory 的组成与设计</title>
+      <link href="/claude-agent-memory/"/>
+      <url>/claude-agent-memory/</url>
+      
+        <content type="html"><![CDATA[<p>最近看到网上说 Claude 在大规模封号了，各种 kyc。我的号上次被封之后也没申诉回来，退款倒是很爽快。</p><p>小号目前就用来用用免费额度，暂时没有去充值了，之前订阅了 cursor 一年的 pro 会员，也能用到最新的 Claude 模型，不过体感肯定是没有直接用 Claude Cowork 这么好的。</p><p>Claude 虽然对我们很 mean，但是他对于知识的科普还是很大方的，经常输出一些他们的方案。</p><p>前几天看到他们分享的一篇关于 Agent 记忆组成和设计的文章，感觉写的挺好的，分享一下笔记。</p><p>了解过一些 Agent 知识的朋友应该都知道，Agent 记忆的一大核心问题是：Agent 如何从过去的任务和交互中积累经验，并在未来的任务中有效利用这些经验？</p><h2 id="让-Agent-做梦"><a href="#让-Agent-做梦" class="headerlink" title="让 Agent 做梦"></a>让 Agent 做梦</h2><p>这篇文章引用了一句丹麦哲学家的话：<strong>人生只能在回望中被理解，却必须在前行中度过。</strong> Claude 在设计 AI Agent 的记忆系统时，也遇到了类似的困境。</p><p>Claude 的方案是让 Agent “做梦”。</p><p>工作时，Agent 的许多操作都会留在日志或会话记录里。借鉴 <a href="https://arxiv.org/abs/2504.13171">「睡眠时计算」（sleep-time compute）</a> 理论，让模型利用两次交互之间的空档，重新整理已有的上下文。让 Agent 可以回头翻看日志、纠正错误，也可以补写笔记，把记忆组织成新的结构，以及调整下次会话开始时就要加载的内容。</p><p>这是 Claude 的做梦框架图：</p><p><img src="/images/claude-agent-memory/01.webp" alt="Claude 的「做梦」流程与 Agent 记忆的四个层次"></p><p><em>图中从下往上依次是可检索的会话记录（事件日志）、Claude 写的记忆笔记、Wiki 等记忆结构，以及每次会话都会加载的上下文。「做梦」框中的箭头从会话记录指向上面各层，三个上层之间也可逐层双向流动。</em></p><p>从上图可知，记忆系统包括以下层次：</p><p>① Transcripts：完整事件日志，可检索；</p><p>② Memory Notes：Agent 主动记录的重要观察与规则；</p><p>③ Memory Representations：Wiki 等结构化知识组织；</p><p>④ Injected Context：每轮会话预先注入的少量高价值信息。</p><h2 id="做梦有哪些成本？"><a href="#做梦有哪些成本？" class="headerlink" title="做梦有哪些成本？"></a>做梦有哪些成本？</h2><p>需要额外计算资源去让 Agent 做梦；Wiki 可能过度膨胀，甚至比原始资料更大；过时和错误知识也可能在整理时被传播。所以必须控制更新频率、结构规模与验证成本。</p><h2 id="Agent-的记忆系统设计待解决问题"><a href="#Agent-的记忆系统设计待解决问题" class="headerlink" title="Agent 的记忆系统设计待解决问题"></a>Agent 的记忆系统设计待解决问题</h2><p>文中提到，Agent 的记忆系统还有许多设计问题待解。比如，Claude 应该在什么时候写记忆？做任务时，它可以把值得记住的事情随手写进文件夹、文件或数据库，后续轮次或会话马上就能用上这些细节。可一边做事一边记笔记，总要从手头的任务分出一点注意力。「做梦」可以让记忆在后台生成，只是整理出来的东西未必能马上用上。</p><p>另一个问题是，怎么让记忆可靠地跟上变化。Claude 可能预判错，也可能一开始就记错了规则。环境变了，原本有用的记忆也可能不再适用。「做梦」能纠正这类问题，但要花算力。让 Claude 不停复查<em>所有</em>记忆恐怕不现实。可以把「做梦」集中在容易变化的信息上，也可以仔细安排执行频率，比如参考记忆多久会被查阅一次。</p><p>把会话记录检索作为 Claude 记忆的基础，也是一种合理的选择。Wiki 等记忆结构有时能和检索配合得很好。不过，维护这些结构也需要算力，否则错误和模型凭空生成的内容就可能越积越多。</p><p>Claude 已经能判断什么值得记，却依然无法预知接下来几轮会发生什么，任何模型都是如此。「做梦」给了 Claude 一次<em>回头看</em>的机会。它可以花些算力整理记忆、纠正错误，维护好记忆结构，让将来的会话更容易找到需要的信息。随着 Claude 能力提升，记忆系统也会继续演变。怎样为它设计记忆系统，还有很多要学。</p><p>原文链接：<a href="https://www.anthropic.com/research/components-of-agent-memory">https://www.anthropic.com/research/components-of-agent-memory</a></p>]]></content>
+      
+      
+      <categories>
+          
+          <category> AI工程化 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI编程 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>说说 GPT-6.2 的使用感受吧</title>
+      <link href="/gpt-6-2-game-and-coding-notes/"/>
+      <url>/gpt-6-2-game-and-coding-notes/</url>
+      
+        <content type="html"><![CDATA[<p>最近GPT-6.2发布了，来说说我的感受吧。</p><p>首先是干编程之外的活，之前大家都用画鹈鹕测试智商，审美。我就不千篇一律了，我在工作间隙，让GPT-6.2 Astra （high）根据我的想法去做游戏，做游戏不仅涉及审美，还涉及到 AI 的服从性、创意等，还能评估性价比。下面是一早上工作间隙的成果。</p><p><video controls playsinline preload="none" src="/images/gpt-6-2-game-and-coding-notes/game-demo.mp4" aria-label="GPT-6.2 Astra 制作的游戏演示" style="max-width: 100%"></video></p><p>大家看审美还是在线的，也遵从我的指令做到了我想要的，但是有个问题，这个版本的模型就是太听话了，自主意识差了些，作为干活的助手可能没那么合格，经常让他干活会分析完 blabla 一堆，然后就是不动手，我和我同事都有遇到过，忍不住上手怼他。</p><p><img src="/images/gpt-6-2-game-and-coding-notes/01.webp" alt="再次要求动手后，GPT-6.2 Astra 开始实现的对话"></p><p>成本方面，很明显做同种游戏，token 消耗比 6.1 低了很多，我没有去统计 token 消耗，不过看做这个体量任务的 token 消耗占比，是可以很明显感受到的。</p><p>然后就是写代码了，写代码用的 GPT-6.2 Sol，跟用 6.1 一样都是 xhigh，一样有上面说的工具人问题，你说啥就做啥，只看到眼前的任务，没有整体观，像 Claude、6.1 都会去考虑相关联的问题，6.2 就不会，这也是让我觉得用的很不爽的地方。</p><p>另外一个比较蛋疼的就是写的代码怎么说呢，可能就是初级程序吧，让写一个批量请求的需求，就真的上万个接口一起去请求了，完全不考虑并发问题，需要手把手引导。</p><p><img src="/images/gpt-6-2-game-and-coding-notes/02.webp" alt="用 Promise 管理批量请求并发的讨论"></p><p>综上，想要性价比，小任务可以上，但是复杂的任务或者讨论方案不建议用。</p><p>喜欢工具人 AI 的也可以上。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> AI探索 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI原理 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>一个保持 AI 生成 2D 素材一致的技巧</title>
       <link href="/consistent-2d-game-assets/"/>
       <url>/consistent-2d-game-assets/</url>
@@ -256,11 +306,86 @@
     
     
     <entry>
+      <title>低成本用 AI 把看到的物体复刻到 3D 游戏里</title>
+      <link href="/ai-real-world-to-3d-game/"/>
+      <url>/ai-real-world-to-3d-game/</url>
+      
+        <content type="html"><![CDATA[<p>要把看到的东西放到游戏里，可能需要下面几步：</p><ul><li><p>有一个游戏底座</p></li><li><p>看到的东西变成符合游戏底座的模型</p></li><li><p>模型可能还不是静态的，要走路跑步，需要加骨骼运动起来才能符合运动学</p></li><li><p>上面可能还是白模，还得做一些贴图，打光等美术的东西</p></li></ul><p>……</p><p>听起来是不是很复杂？好消息是这些步骤很多 AI 都能参与，这篇文主要讲怎么把现实的东西搬到游戏里，不做多余的展开。</p><p>现实的东西要让 AI 理解，得有一些描述和照片，就像我们要跟别人描述一座山一样，有照片有特征，别人脑海里才能知道大概是个什么东西。</p><p>跟 AI 交流也是一样的，首先得准备这些，然后才是下面的步骤。</p><h2 id="Codex-直出-3D-模型"><a href="#Codex-直出-3D-模型" class="headerlink" title="Codex 直出 3D 模型"></a>Codex 直出 3D 模型</h2><p>Codex 直出，流程大概就是给一张参考图或者让 ChatGPT 出图，连 Blender 程序化拼模型，这条路线很难还原出参考图的质感，出来的模型感觉比较简陋，看了 Reddit 上的帖子也是说这条路不太行。</p><p><img src="/images/ai-real-world-to-3d-game/01.webp" alt="Codex 与 Blender 程序化建模效果"></p><h2 id="Codex-出图，Meshy-生成模型"><a href="#Codex-出图，Meshy-生成模型" class="headerlink" title="Codex 出图，Meshy 生成模型"></a>Codex 出图，Meshy 生成模型</h2><p>在帖子的评论区看到了另一个方法：</p><ul><li><p>Codex 出图</p></li><li><p>Meshy 转成 3D</p></li><li><p>Blender MCP 绑定和制作动画</p></li><li><p>接入游戏</p></li></ul><p>我调优了一下，把工作流变成：</p><ul><li><p>Codex 出角色设计，生成三视图</p></li><li><p>3D 生成，绑骨蒙皮（Meshy）</p></li><li><p>调 Blender 制作角色动画</p></li><li><p>接入游戏</p></li></ul><p>这个工作流我做成了一个skill，可以批量从角色设定到模型动作进入游戏，跑一次这个链路，大概可能就十分钟不到吧，相比我年初参加 AI 游戏比赛那会，效率可谓是大幅提升了，因为调用了不同的工具，用 GPT-5.6 SOL就够了，token 耗费也没这么多。</p><p>大家可以看看效果</p><p><img src="/images/ai-real-world-to-3d-game/02.webp" alt="Meshy 路线生成的角色与游戏实装效果"></p><p><video controls playsinline preload="none" src="/images/ai-real-world-to-3d-game/meshy-workflow.mp4" aria-label="Codex、Meshy、Blender 到游戏实装的工作流" style="max-width: 100%"></video></p><h2 id="混元3D生成模型"><a href="#混元3D生成模型" class="headerlink" title="混元3D生成模型"></a>混元3D生成模型</h2><p>用 Meshy 是要氪金的，混元 3D 有免费的额度，一天做一两个模型够了，上面的工作流把 3D 生成，绑骨蒙皮这一步换成混元 3D 的效果也是不错的，下面是用混元生成的模型，我懒得做视频了，截个图吧</p><p><img src="/images/ai-real-world-to-3d-game/03.webp" alt="混元 3D 生成结果示例一"></p><p><img src="/images/ai-real-world-to-3d-game/04.webp" alt="混元 3D 生成结果示例二"></p><p>这个是运行时真身，我晕 3D，采用的是王者的处理手法，在 3D模的基础上做了一些定制，实际运行时的模型是这样的，因为只需要关注斜视视角，底部就做了简化。</p><p><img src="/images/ai-real-world-to-3d-game/05.webp" alt="斜视视角下的游戏运行画面"></p><h2 id="还能做什么"><a href="#还能做什么" class="headerlink" title="还能做什么"></a>还能做什么</h2><p>这套 skill 除了人物、动物，建筑也是可以复刻的。</p><p>比如复制一个茅草屋</p><p><img src="/images/ai-real-world-to-3d-game/06.webp" alt="复刻的茅草屋"></p><p>复制喀纳斯湖</p><p><img src="/images/ai-real-world-to-3d-game/07.webp" alt="复刻的喀纳斯湖场景"></p>]]></content>
+      
+      
+      <categories>
+          
+          <category> AI工程化 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI编程 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Cursor 的网络协议，为什么选 HTTP/1.1 才能用 Claude</title>
       <link href="/http-claude/"/>
       <url>/http-claude/</url>
       
         <content type="html"><![CDATA[<p>我们都知道，Claude 对访问区域限制很严。</p><p>在用 Cursor 写代码时，不少人都遇到过这个奇怪的现象：开了代理，浏览器访问 Claude 也完全正常，但在 Cursor 里只要调用 Claude&#x2F;GPT 模型就会报错。而在设置里把网络协议从默认的 HTTP&#x2F;2 改成 HTTP&#x2F;1.1，又可以正常使用。</p><p>这涉及到网络协议和后台进程的一些知识。</p><h2 id="两套独立的-Node-js-网络接口"><a href="#两套独立的-Node-js-网络接口" class="headerlink" title="两套独立的 Node.js 网络接口"></a>两套独立的 Node.js 网络接口</h2><p>在 Cursor 较新版本中，AI 通信等核心请求由一个独立的后台进程负责。许多人以为在设置里切换协议只是在同一个连接上换个版本号，但在 Node.js 运行时中，HTTP&#x2F;1.1 与 HTTP&#x2F;2 完全是由两套独立的底层模块在支撑。</p><p>HTTP&#x2F;1.1 使用的是传统的 <code>node:http</code> 与 <code>node:https</code> 模块，以单次请求为核心，网络连接池挂载在 <code>Agent</code> 对象上。</p><p>HTTP&#x2F;2 使用的则是 <code>node:http2</code> 模块。它的核心是长连接会话（<code>Http2Session</code>），客户端调用 <code>http2.connect()</code> 先与目标源站建立连接，再在该连接上开启多路复用流发送数据。</p><p>这两套模块对代理的处理逻辑完全不同，直接导致了网络表现的巨大差异。</p><h2 id="HTTP-2-为什么绕过了本地代理？"><a href="#HTTP-2-为什么绕过了本地代理？" class="headerlink" title="HTTP&#x2F;2 为什么绕过了本地代理？"></a>HTTP&#x2F;2 为什么绕过了本地代理？</h2><p>我们在本机运行的 Clash、v2ray 等工具，提供的本地 <code>7890</code> 端口本质上是传统的 HTTP&#x2F;1.1 显式代理。</p><p>应用若想通过这种本地代理访问 HTTPS 目标，必须先遵循标准协议，向代理端口发送一条明文请求：</p><figure class="highlight http"><table><tr><td class="code"><pre><span class="line"><span class="keyword">CONNECT</span> <span class="string">api.anthropic.com:443</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>api.anthropic.com:443</span><br></pre></td></tr></table></figure><p>本地代理收到这条指令后，会在远端替客户端与目标服务器建立 TCP 连接，并向客户端返回 <code>200 Connection Established</code>。只有在这条双向管道打通之后，客户端才能在管道内部启动 TLS 握手，安全传输业务数据。</p><p>浏览器访问网页之所以正常，是因为浏览器在发起 HTTP&#x2F;2 连接前，已经先通过本地代理完成了这条 <code>CONNECT</code> 隧道的搭建。</p><p>而 Node.js 的原生 <code>http2.connect()</code> 接口面向的是纯粹的目标源站。该接口没有内置类似 <code>Agent</code> 的代理钩子，默认不会读取系统代理，也不会主动向本地端口发起 <code>CONNECT</code> 握手。</p><p>同时，像 VS Code 体系中广泛使用的全局代理适配器（如 <code>@vscode/proxy-agent</code>），历史上主要通过劫持 <code>http.request</code> 和 <code>https.request</code> 来注入代理，并没有为 <code>http2.connect()</code> 提供全局透明支持。</p><p>结果就是，当 Cursor 启用 HTTP&#x2F;2 时，底层代码直接拿着源站域名做 DNS 解析并向目标发起直连。流量完全没有经过本地的 <code>127.0.0.1:7890</code>，请求带着本机的真实境内 IP 直奔 Anthropic 接口，自然触发了区域限制。</p><pre class="mermaid">flowchart TD    subgraph HTTP/2 默认路径        A1[Cursor 后台进程] -->|未发 CONNECT 握手| B1[本地物理网卡]        B1 -->|真实 IP 直连| C1[Anthropic 接口 / 被拒]    end    subgraph HTTP/1.1 路径        A2[Cursor 后台进程] -->|发送 CONNECT 握手| B2[本地代理 127.0.0.1:7890]        B2 -->|建立隧道并转发| C2[代理节点]        C2 -->|代理 IP 访问| D2[Anthropic 接口 / 正常通行]    end</pre><h2 id="切换到-HTTP-1-1-后，到底改变了什么？"><a href="#切换到-HTTP-1-1-后，到底改变了什么？" class="headerlink" title="切换到 HTTP&#x2F;1.1 后，到底改变了什么？"></a>切换到 HTTP&#x2F;1.1 后，到底改变了什么？</h2><p>所谓的传统传输模式，指的就是依托 <code>node:https</code> 搭配 HTTP CONNECT 隧道的网络链路。</p><p>当我们在设置中强制切换到 HTTP&#x2F;1.1 时，Cursor 底层将网络请求切回了 <code>node:https</code> 模块。</p><p>在这条成熟的通路上，请求能够完整接入 ProxyAgent 机制。客户端在发起真正请求前，会主动向本地代理端口发送 <code>CONNECT</code> 请求完成握手，随后在隧道内完成 TLS 加密传输。</p><p>本地代理接管了整条数据链路，出站流量顺利被转交至代理节点，出口 IP 被替换，Claude 自然恢复了可用状态。</p><h2 id="如何不降级协议，继续使用-HTTP-2"><a href="#如何不降级协议，继续使用-HTTP-2" class="headerlink" title="如何不降级协议，继续使用 HTTP&#x2F;2"></a>如何不降级协议，继续使用 HTTP&#x2F;2</h2><p>把协议切成 HTTP&#x2F;1.1 确实能救急，但这是一种妥协。HTTP&#x2F;1.1 缺乏单连接上的多路复用能力，在生成超长代码或者处理大上下文的时候，并发性能会下降，偶尔还会遇到响应变慢甚至连接中断的情况。</p><p>如果我们想继续享受 HTTP&#x2F;2 的完整性能，有以下两种解决办法。</p><h3 id="方案一：开启代理客户端的-TUN-模式（网络层接管）"><a href="#方案一：开启代理客户端的-TUN-模式（网络层接管）" class="headerlink" title="方案一：开启代理客户端的 TUN 模式（网络层接管）"></a>方案一：开启代理客户端的 TUN 模式（网络层接管）</h3><p>常规的系统代理只在应用层生效，管不到没有主动向本地端口发起握手的后台进程。而 <strong>TUN 模式（虚拟网卡模式）</strong> 直接工作在网络层。</p><p>它会在操作系统里创建一张虚拟网卡，把整台电脑所有软件的出站流量强制接管过来。开启 TUN 模式后，即使 Cursor 的后台进程直接发起 TCP 连接而不走应用层代理握手，数据包到达网络层依然会被虚拟网卡拦截并送入代理分流。这样一来，速度和稳定性就能兼顾。</p><blockquote><p>📌 <strong>避坑小贴士</strong><br>使用 TUN 模式时，建议顺手检查一下分流规则（Rule），确保 <code>cursor.sh</code>、<code>cursor.com</code> 和 <code>anthropic.com</code> 相关的域名都配置为走代理节点（PROXY），避免被默认规则判定为直连（DIRECT）。</p></blockquote><h3 id="方案二：配置系统环境变量与终端代理"><a href="#方案二：配置系统环境变量与终端代理" class="headerlink" title="方案二：配置系统环境变量与终端代理"></a>方案二：配置系统环境变量与终端代理</h3><p>如果你不想开启全局 TUN 模式（比如不想安装虚拟网卡驱动，或担心其他本地服务受到影响），也可以通过环境变量为应用注入代理地址。</p><p>需要说明的是，对于原生调用 <code>http2.connect()</code> 的旧版本后台进程，单纯配置环境变量并不一定能让它自动建立 HTTP&#x2F;2 代理隧道。但对于终端运行的 <code>claude-cli</code>、新版本 Cursor CLI、以及依赖标准库和 <code>fetch</code> 的工具链，底层会主动读取操作系统的代理环境变量并建立连接。</p><p>你可以获取代理软件的本地 HTTP 代理端口（以常见的 <code>7890</code> 为例），进行如下配置。</p><ul><li><p><strong>Windows 系统</strong><br>右键“此电脑” → 属性 → 高级系统设置 → 环境变量。在“用户变量”或“系统变量”中新建两个变量：</p><ul><li>变量名 <code>HTTP_PROXY</code> ｜ 变量值 <code>http://127.0.0.1:7890</code></li><li>变量名 <code>HTTPS_PROXY</code> ｜ 变量值 <code>http://127.0.0.1:7890</code><br><em>(配置完成后，需彻底重启 Cursor 才会生效)</em></li></ul></li><li><p><strong>Mac &#x2F; Linux 系统</strong><br>在终端配置文件（如 <code>~/.zshrc</code> 或 <code>~/.bash_profile</code>）中加入：</p><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">export</span> http_proxy=<span class="string">&quot;http://127.0.0.1:7890&quot;</span></span><br><span class="line"><span class="built_in">export</span> https_proxy=<span class="string">&quot;http://127.0.0.1:7890&quot;</span></span><br></pre></td></tr></table></figure><p>运行 <code>source ~/.zshrc</code> 刷新后，无论是从终端通过 <code>cursor .</code> 拉起编辑器，还是直接运行 <code>claude-cli</code>，都能正常通过代理环境访问。</p></li></ul><h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><ul><li><strong>临时救急</strong><br>在 Cursor 设置中把网络协议切为 <strong>HTTP&#x2F;1.1</strong>，借由成熟的 <code>node:https</code> 模块走本地 HTTP CONNECT 隧道。</li><li><strong>一劳永逸</strong><br>开启代理软件的 <strong>TUN 模式</strong>，直接在网络层接管所有出站 TCP 流量。</li><li><strong>精准适配</strong><br>通过配置系统与终端<strong>环境变量</strong>，适配终端开发工具与具备代理识别能力的现代请求链路。</li></ul>]]></content>
+      
+      
+      <categories>
+          
+          <category> AI工程化 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI编程 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>判断模型降智的方式</title>
+      <link href="/model-quality-pelican-test/"/>
+      <url>/model-quality-pelican-test/</url>
+      
+        <content type="html"><![CDATA[<p>最近很多人都在说 GPT-6 Astra 降智了。</p><p>之前我知道的降智判断方法是，通过给 AI 加一些回复的固有模式，比如：主人，我做好了、我做好了喵这种，给一些设定的语气词或者称谓，如果没有按照这个标准回答可能就是被降智了，或者注意力被稀释出现幻觉了。我不知道这个是不是玄学，还是真的对，看很多人都说屡试不爽。</p><p>今天又知道了一个新的骚操作，很多人都很熟悉鹈鹕实验吧，每次新模型出来，<a href="https://simonwillison.net/">Simon Willison</a> 都会用这个实验跑一下，看看模型生图效果。</p><p>这个骚操作就是在生成鹈鹕图片的同时，缝合一些算数等推理内容进去，看看生成的画风对不对，算数结果对不对，这种提示词可能是这样的（提示词来自于同事复制的网上内容）：</p><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">做一张精细的SVG图片，内容是鹈鹕骑着自行车在孙悟空开的大型飞机机翼上骑行，</span><br><span class="line">鹈鹕展开翅膀，上面托着秦始皇的北极熊，秦始皇骑在熊上打螺丝。鹈鹕喊出</span><br><span class="line">“在一个黑色的袋子里放有三种口味的糖果，每种糖果有两种不同的形状（圆形和五角星形，不同的形状靠手感可以分辨）。现已知不同口味的糖和不同形状的数量统计如下表。参赛者需要在活动前决定摸出的糖果数目，那么，最少取出多少个糖果才能保证手中同时拥有不同形状的苹果味和桃子味的糖？（同时手中有圆形苹果味匹配五角星桃子味糖果，或者有圆形桃子味匹配五角星苹果味糖果都满足要求）</span><br><span class="line">苹果味 桃子味 西瓜味</span><br><span class="line">圆形 7 9 8</span><br><span class="line">五角星形 7 6 4”</span><br><span class="line">的结果数值</span><br></pre></td></tr></table></figure><p>我用GPT-6 Astra 试了一下，出来是这样的</p><p><img src="/images/model-quality-pelican-test/01.webp" alt="鹈鹕与推理题测试结果截图一"></p><p><img src="/images/model-quality-pelican-test/02.webp" alt="鹈鹕与推理题测试结果截图二"></p><p><img src="/images/model-quality-pelican-test/03.webp" alt="鹈鹕与推理题测试结果截图三"></p><p>画风看起来没问题，不像降智的样子。</p><p>大家觉得这种判断方式可行吗？或者还有别的判断骚操作，可以评论区分享一下。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> AI探索 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI原理 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>程序员做游戏怕美术？先把光照、配色和雾效调好</title>
+      <link href="/low-poly-game-lighting-and-fog/"/>
+      <url>/low-poly-game-lighting-and-fog/</url>
+      
+        <content type="html"><![CDATA[<p>今天看到一篇帖子，楼主有接近 9 年游戏开发经验，最近被裁员后重新独立开发。他发现很多程序员一直纠结“用 AI、买素材包，还是自己画”，结果迟迟没推进项目。</p><h2 id="先从简单的模型做起"><a href="#先从简单的模型做起" class="headerlink" title="先从简单的模型做起"></a>先从简单的模型做起</h2><p>建议程序员先从低多边形模型开始游戏开发，开始之后，再学一点美术知识，比如：</p><ul><li><p><strong>Blender 基础建模。</strong> 他游戏里的多数物体只是立方体、球体的组合，桥也是倾斜的方块拼出来的。</p></li><li><p><strong>统一配色。</strong> 可以学基础色彩理论，也可以先用 Lospec 上的现成色板。</p></li><li><p><strong>学习灯光和后期处理。</strong> 模型简单，也能靠整体画面效果提升观感。</p></li><li><p><strong>加上合适的雾效与构图。</strong> 用场景氛围弥补细节不足。</p></li></ul><p>这个方法论看着挺好，正好我手头有一个这种多边形组成的 3D 游戏，用 GPT6 ASTRA 试了一下，大家可以先感受一下效果。</p><p><video controls playsinline preload="none" src="/images/low-poly-game-lighting-and-fog/01.mp4" aria-label="游戏画面优化前后对比" style="max-width: 100%"></video></p><p>下面三组图分别截自优化前后的版本，每组保持相同机位。它们展示的是这一轮修改的综合效果，除了光照、配色和雾效，也包含道路和草木等渲染细节的变化，完全没有加新的素材。</p><h2 id="补上环境光，让暗处的细节显出来"><a href="#补上环境光，让暗处的细节显出来" class="headerlink" title="补上环境光，让暗处的细节显出来"></a>补上环境光，让暗处的细节显出来</h2><p>先看玩家站在街道上的这一组。</p><p>优化前，留意人物背面，以及左侧房屋下面的阴影。它们的颜色很深，衣服、泥地和木墙的细节都不太容易看清。</p><p><img src="/images/low-poly-game-lighting-and-fog/02.webp" alt="小镇街道优化前"></p><p>优化后，仍然能看见阴影，但人物衣服和地面的明暗区别更清楚了。</p><p><img src="/images/low-poly-game-lighting-and-fog/03.webp" alt="小镇街道优化后"></p><p>这里主要补了环境光。</p><p>现实里，太阳照不到的地方也能看见东西，因为天空和周围的物体会提供一些光。游戏里需要模拟这种照明。这次提高了环境填充光，让人物背面、屋檐下面这些背光位置也能显出细节。</p><p>主光和阴影继续保留。屋顶朝光的一面亮一些，屋檐下面暗一些，房子就有立体感。调整的目标是让阴影里看得清，同时保留明暗差。</p><p>图里还有一个很直观的变化。原来的石路一块块断开，中间两条深色车辙像铁轨。把道路接起来、去掉车辙以后，街道看上去更连贯。这部分是做了一些几何调整。</p><h2 id="用配色和雾效拉开场景层次"><a href="#用配色和雾效拉开场景层次" class="headerlink" title="用配色和雾效拉开场景层次"></a>用配色和雾效拉开场景层次</h2><p>把镜头拉远，配色和雾效的变化更容易看出来。</p><p>原来的天空偏黄褐色，地面也偏暗，远处的树和建筑蒙在一层灰里。图上虽然摆了不少东西，颜色却比较接近。</p><p><img src="/images/low-poly-game-lighting-and-fog/04.webp" alt="远景配色与雾效优化前"></p><p>调整后，可以先看左侧和右下角的屋顶，再看后方那排树。</p><p><img src="/images/low-poly-game-lighting-and-fog/05.webp" alt="远景配色与雾效优化后"></p><p>屋顶往蓝灰色调整，墙面和木材保留棕色。两种颜色放在一起，屋顶与墙体更容易分辨，也保留了小镇偏冷、潮湿的气氛。</p><p>暖黄色主要留给窗户和灯笼。它们的面积小，亮度较高，能够吸引视线。大面积的屋顶和地面则稍微克制一些，避免每样东西都很抢眼。</p><p>草叶也调过一遍。新增的草最初太高、太亮，近处一片绿比房子还显眼，压低了高度，也把绿色调灰了一些。</p><p>雾的调整体现在后方的树木和天际线。</p><p>原来的雾比较浓，这轮降低了浓度，并把颜色调成偏冷的灰蓝。远处的树能看清轮廓，又没有近处房屋那么鲜明。视线从眼前的屋顶移到远处，颜色和对比度逐渐变淡，就能感到它们之间隔着一段距离。</p><p>雾太浓会把场景糊在一起。这里需要找到一个合适的程度，眼前的石路和房屋保持清楚，远处仍然有一点朦胧。</p><h2 id="让夜里的灯照亮周围"><a href="#让夜里的灯照亮周围" class="headerlink" title="让夜里的灯照亮周围"></a>让夜里的灯照亮周围</h2><p>夜景更能看出冷暖光怎样配合。</p><p>优化前，灯笼自身很亮，周围的路面却比较暗。除了几个发光的点，很多建筑细节都看不清。</p><p><img src="/images/low-poly-game-lighting-and-fog/06.webp" alt="小镇夜景优化前"></p><p>优化后，留意画面左下方的路灯，以及中间集市旁边的石路。灯光已经能照亮附近的一小片地面。</p><p><img src="/images/low-poly-game-lighting-and-fog/07.webp" alt="小镇夜景优化后"></p><p>这里加强了两种光。偏蓝的月光让屋顶、树木和街道在夜里仍然可见，偏暖的路灯负责照亮附近的地面。</p><p>灯笼发亮和灯笼照亮周围，在游戏里是两件需要分别处理的事。原来发光的灯罩已经很醒目，这次进一步提高了路灯光源的强度，才让它在石路上留下暖色亮区。暗处、灯下和远处的屋顶因此有了区别。</p><p>还是简单的模型，近看人物和建筑，很多地方还需要打磨。总体上看，画面还是改善了很多的。</p>]]></content>
       
       
       <categories>
@@ -561,6 +686,31 @@
       <url>/video-face-mosaic-skill/</url>
       
         <content type="html"><![CDATA[<p>昨天跳完舞，想给视频里的其他人打码发布，又难到了我。</p><p>我首先想到的是剪映。它有人脸跟踪和局部打码功能，我之前也尝试用过，但画面里的人一多，处理起来就比较麻烦：需要逐个添加遮罩、调整跟踪，人物互相遮挡或者快速移动时，还容易出现跟丢和漏脸的情况。</p><p>更麻烦的是，我不是要把所有人都打码，而是要指定保留其中一个人。</p><p>如果视频只有几秒，手动处理也不是不行。但视频稍微长一点，画面里的人再多一点，光是逐个添加遮罩和检查有没有漏脸，就很折磨了。</p><p>我干脆把视频交给 Claude，让它想办法处理。</p><p>Claude 不仅把视频做出来了，还把整个过程整理成了一个可以重复使用的 Skill。以后再遇到类似的视频，我只需要告诉 Claude：“保留左边穿棕色衣服的人，其他人全部打码。”它就知道接下来应该怎么做。</p><h2 id="这件事比“识别人脸”复杂一点"><a href="#这件事比“识别人脸”复杂一点" class="headerlink" title="这件事比“识别人脸”复杂一点"></a>这件事比“识别人脸”复杂一点</h2><p>最直接的思路，是先用模型检测每一帧里的人脸，再在检测框内加上马赛克。听起来并不复杂，但如果只做到这一步，成片的效果通常不好。</p><p>人脸检测不是每一帧都稳定。人物侧脸、低头、被遮挡或者移动太快时，模型都可能短暂漏检。如果直接按照每一帧的检测结果打码，马赛克就会时有时无，不断闪烁，甚至偶尔露出完整的人脸。</p><p>所以，这个工作流没有停留在人脸检测，而是要把同一个人的检测框连接成一条连续轨迹。中间偶尔漏掉几帧，就根据前后帧的位置进行补齐，让马赛克能够持续跟着人物移动。</p><p>另一个问题是，怎么告诉 Claude 应该保留谁。</p><p>这里并不是让模型自动识别“这个人是我”。Claude 会先从视频里抽取几张参考画面，并给检测到的人脸加上编号。我只需要在其中一帧里指出要保留的人，脚本就会从这个位置向前、向后跟踪。正式渲染时，属于这个人的人脸框会从打码列表里排除，其他检测到的人脸继续打码。</p><p>这样，给 AI 比较模糊的一句话，就能实现人脸打码了，比如输入一句：</p><blockquote><p>保留我框住的这个人，其他人全部打码。</p></blockquote><h2 id="中途还踩了一个-HDR-的坑"><a href="#中途还踩了一个-HDR-的坑" class="headerlink" title="中途还踩了一个 HDR 的坑"></a>中途还踩了一个 HDR 的坑</h2><p>第一次处理出来的视频，人脸打码本身没有太大问题，但成片明显变灰、变白了，和原视频的颜色差别很大。</p><p>检查后才发现，源视频是手机拍摄的 HDR 素材。如果按照普通 SDR 视频的方式解码和重新编码，BT.2020、HLG 等色彩信息可能会丢失。播放器用错误的方式解释画面颜色，看起来就像视频被蒙上了一层灰。</p><p>为了解决这个问题，正式处理前需要先用 ffprobe 检查视频的色彩信息。如果检测到 HLG 或 HDR10，就换成适合 HDR 素材的处理方式，使用更高位深的管线和 HEVC 10bit 输出，同时把原视频的色彩元数据重新写回去。</p><p>重新处理后，视频的亮度和颜色才恢复正常。</p><p>由此可见，一套真正可以复用的视频处理流程，不能只包含核心功能，还得包含输入检查和结果验收。</p><h2 id="我把这套流程整理成了一个-Skill"><a href="#我把这套流程整理成了一个-Skill" class="headerlink" title="我把这套流程整理成了一个 Skill"></a>我把这套流程整理成了一个 Skill</h2><p>视频处理完成后，我顺手把这次用到的脚本、处理步骤和踩过的坑，整理成了一个 <code>video-face-mosaic</code> Skill。</p><p>这次整理的 Skill 已经放到了 GitHub：</p><p><a href="https://github.com/Canace22/my-skills/tree/main/video-face-mosaic">video-face-mosaic Skill</a></p><p>如果你也有“视频里只保留一个人，其他人全部打码”的需求，可以直接拿去试试。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> AI工程化 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI编程 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>AI 都能操作浏览器了，却读不了微信公众号文章</title>
+      <link href="/wechat-ai-browser-extensions/"/>
+      <url>/wechat-ai-browser-extensions/</url>
+      
+        <content type="html"><![CDATA[<blockquote><p>本文原刊于微信公众号「瓶子酱随笔」。<a href="https://mp.weixin.qq.com/s/1UTZHldp1QACGHpS3pupaA">查看公众号原文</a></p></blockquote><p>我最近习惯开着 AI 侧边栏读网页文章，看到一半有什么疑问，可以随手问两句；遇到不熟悉的概念，也能让它顺便查一下资料。</p><p>相比复制正文、切换窗口再提问，这种直接基于当前页面交互的方式方便很多。</p><p>直到前两天，我在读一篇公众号文章时，Claude 侧边栏突然弹出了一段提示：</p><blockquote><p>Can’t access this page<br>Claude cannot assist with the content on this page.</p></blockquote><p>结合最近 Claude 的各种骚操作，我的第一反应是：这篇文章是不是踩了什么线？</p><p>毕竟它的标题就是祈使句，正文里又有不少“不要再用……”和“claude -p 跑任务”之类的表达，看起来确实很像在给 AI 下指令。</p><p><a href="https://mmbiz.qpic.cn/mmbiz_png/xt11WsUFjS6foyhQk0hFK98tSSjxHRoKicxkmtJibpzjxth65LaJnh7dEF5RaibOlsYUBNib0BNw6A6XSYKcE36UGNNf1wwJyFUkOOokf9ds2r8/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=0">Claude 无法访问公众号页面的提示</a></p><p>现在很多 AI 产品都会防范网页里的提示词注入，避免模型把页面内容误当成用户指令执行。难道这篇文章刚好触发了某种安全限制？</p><p>为了排除内容问题，我又随便找了两篇公众号文章测试。一篇讲美股爆仓，一篇是台风天的生活流水账，主题和表达方式完全不同，结果 Claude 还是提示无法访问。</p><p>这样看来，问题大概率不在某一篇文章的内容，而在公众号网页本身。</p><p>我又打开 V 站和掘金这类内容发布平台继续测试。</p><p>V 站可以正常交互——那可是匿名论坛，内容比公众号野多了，如果真是因为网页内容存在风险，它更容易出问题。</p><p>掘金也可以正常使用，有 ICP 备案、字节主体，服务器同样在大陆，因此看起来也不像是简单地屏蔽了国内网站或者某一类域名。</p><p>接着，我回到报错的公众号页面，打开浏览器控制台，执行了一句：</p><blockquote><p><code>document.body.innerText</code></p></blockquote><p>正文可以正常获取，从文章标题到页面底部的“留言”，一个字不少。</p><p>这说明公众号没有把正文完全藏起来，浏览器页面里的 JavaScript 依然能够读取这些文本，并不是常见的内容加密或者强反爬导致 AI 什么都拿不到。</p><p>但这里还有一个区别：浏览器控制台能读取页面，不代表 AI 侧边栏也拥有同样的权限。</p><p>侧边栏虽然显示在浏览器里，真正获取网页内容时，仍然要经过扩展权限、页面隔离和浏览器安全策略。我们看到的是同一个页面，但控制台脚本和第三方扩展所处的运行环境并不完全一样。</p><p>为了确认是不是 Claude 自己的限制，我又打开 ChatGPT 的浏览器扩展，在同一个公众号页面上测试。它思考了 1 分 53 秒，最后告诉我：微信页面受浏览器安全策略限制，无法读取，请把正文复制到聊天里。</p><p><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/xt11WsUFjS763lsDmpDeMKibicOrdRbPgm3Iia7v2bBLEa9kg00IHvTbQteUT2gicCkCYvotbZMAnXxofOvt0U4FvUN1g6OqPKKjGicrJUg40tyk/640?wx_fmt=png&from=appmsg&watermark=1#imgIndex=1">ChatGPT 浏览器扩展读取公众号页面失败</a></p><p>换了另一家 AI 工具，结果依然如此，基本可以排除 Claude 单方面“封禁”公众号的可能。</p><p>更合理的解释是：公众号页面的某些安全策略、页面结构或者权限机制，与这类 AI 浏览器扩展的内容读取方式不兼容，导致扩展无法把正文正常传给模型。</p><p>这也解释了为什么我在控制台里明明可以拿到全文，AI 侧边栏却坚持说自己无法访问。</p><p>问题不是“网页上有没有文字”，而是“第三方工具能不能以自己的方式拿到这些文字”。</p><p>当然，仅凭这些测试，还不能完全确定究竟是哪一项具体策略在起作用。</p><p>从结果来看，同样是内容平台，V 站和掘金可以正常交互，微信公众号却同时拦住了 Claude 和 ChatGPT。只能说，不愧是微信，在限制外部工具读取页面这件事上，确实比其他平台严得多。</p><p>说到这里，更开放才能拥抱 AI 吧，这种做法是不是有点不适应 AI 环境。</p><p>未来应该可能有越来越多的人会跟我一样边看资料边跟 AI 工具交互，内容平台不适配的话，可能会慢慢的没落吧，这也是我作为腾讯小股东想说的，我可太希望你们的产品好用，做好 AI 落地了！</p>]]></content>
       
       
       <categories>
@@ -8544,11 +8694,11 @@
     
     
     <entry>
-      <title>Git环境配置</title>
-      <link href="/git-environment-config/"/>
-      <url>/git-environment-config/</url>
+      <title>Git域名配置</title>
+      <link href="/git-domain-config/"/>
+      <url>/git-domain-config/</url>
       
-        <content type="html"><![CDATA[<p>结合了一些网上的方法，结合自己配置的实际情况写的文档。</p><span id="more"></span><ol><li><p>下载 git 主程序，下载地址：<a href="https://git-scm.com/downloads%EF%BC%8C">https://git-scm.com/downloads，</a> 双击安装包，一路 next 就行；</p></li><li><p>对于技术小白的我来说，命令行神马的太复杂了，所以就需要一个 git 界面画的软件来帮助我啦，这个软件就是 TortoiseGit，下载地址：<a href="https://tortoisegit.org/download/%EF%BC%8C">https://tortoisegit.org/download/，</a> 分为 32 位版和 64 位版，下载时要选好，安装的时候也是一路 next；</p></li><li><p>接下来就是解决怎么把本地项目关联发布到 git 上的问题了；</p></li></ol><p>(1) 首先打开 git 上的项目，复制 git 的 HTTP 地址；</p><p>(2) 然后创打开硬盘里的一个目录，最好是专门开发用的目录，点右键，选择“Git Clone…”，将地址复制进去，点击 OK；<br>(3) 出现 Success 提示，就代表 clone 成功了，close 掉对话框，然后就出现了名为 git 项目的文件夹了；</p><ol start="4"><li>本地改动保存为一个版本，我们以新建文件为例；</li></ol><p>(1) 首先，打开刚才生成文件夹，新建一个名为 readme.txt 的空文件；</p><p>(2) 然后在这里鼠标右击，选择 Git Commit -&gt; “master”…，会弹出一个对话框（注意：这里可能会提醒设置用户名、密码 和邮箱，点击确定，填写 git 账户的用户名和注册邮箱以及密码即可）；</p>]]></content>
+        <content type="html"><![CDATA[<p>git 域名配置</p><span id="more"></span><ol><li><p>在 Godaddy 购买的域名；</p></li><li><p>查找 DNSpod 解析域名，没什么难度，就是添加一条记录，保存而已，记得在添加域名到 DNSpod 之后，复制两个 NS 地址到 godaddy 的域名服务器下；</p></li><li><p>Git 项目根目录下创建 CNAME 文件，把域名填进去，push 就行了。</p></li></ol>]]></content>
       
       
       <categories>
@@ -8569,11 +8719,11 @@
     
     
     <entry>
-      <title>Git域名配置</title>
-      <link href="/git-domain-config/"/>
-      <url>/git-domain-config/</url>
+      <title>Git环境配置</title>
+      <link href="/git-environment-config/"/>
+      <url>/git-environment-config/</url>
       
-        <content type="html"><![CDATA[<p>git 域名配置</p><span id="more"></span><ol><li><p>在 Godaddy 购买的域名；</p></li><li><p>查找 DNSpod 解析域名，没什么难度，就是添加一条记录，保存而已，记得在添加域名到 DNSpod 之后，复制两个 NS 地址到 godaddy 的域名服务器下；</p></li><li><p>Git 项目根目录下创建 CNAME 文件，把域名填进去，push 就行了。</p></li></ol>]]></content>
+        <content type="html"><![CDATA[<p>结合了一些网上的方法，结合自己配置的实际情况写的文档。</p><span id="more"></span><ol><li><p>下载 git 主程序，下载地址：<a href="https://git-scm.com/downloads%EF%BC%8C">https://git-scm.com/downloads，</a> 双击安装包，一路 next 就行；</p></li><li><p>对于技术小白的我来说，命令行神马的太复杂了，所以就需要一个 git 界面画的软件来帮助我啦，这个软件就是 TortoiseGit，下载地址：<a href="https://tortoisegit.org/download/%EF%BC%8C">https://tortoisegit.org/download/，</a> 分为 32 位版和 64 位版，下载时要选好，安装的时候也是一路 next；</p></li><li><p>接下来就是解决怎么把本地项目关联发布到 git 上的问题了；</p></li></ol><p>(1) 首先打开 git 上的项目，复制 git 的 HTTP 地址；</p><p>(2) 然后创打开硬盘里的一个目录，最好是专门开发用的目录，点右键，选择“Git Clone…”，将地址复制进去，点击 OK；<br>(3) 出现 Success 提示，就代表 clone 成功了，close 掉对话框，然后就出现了名为 git 项目的文件夹了；</p><ol start="4"><li>本地改动保存为一个版本，我们以新建文件为例；</li></ol><p>(1) 首先，打开刚才生成文件夹，新建一个名为 readme.txt 的空文件；</p><p>(2) 然后在这里鼠标右击，选择 Git Commit -&gt; “master”…，会弹出一个对话框（注意：这里可能会提醒设置用户名、密码 和邮箱，点击确定，填写 git 账户的用户名和注册邮箱以及密码即可）；</p>]]></content>
       
       
       <categories>

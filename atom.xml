@@ -6,7 +6,7 @@
   <link href="https://canace.site/atom.xml" rel="self"/>
   
   <link href="https://canace.site/"/>
-  <updated>2026-10-22T08:19:28.632Z</updated>
+  <updated>2026-11-27T08:11:37.323Z</updated>
   <id>https://canace.site/</id>
   
   <author>
@@ -15,6 +15,44 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Claude Agent Memory 的组成与设计</title>
+    <link href="https://canace.site/claude-agent-memory/"/>
+    <id>https://canace.site/claude-agent-memory/</id>
+    <published>2026-11-27T04:00:00.000Z</published>
+    <updated>2026-11-27T08:11:37.323Z</updated>
+    
+    
+    <summary type="html">如何用会话间的空档整理 Agent 记忆，以及记忆的四个层次和维护成本。</summary>
+    
+    
+    
+    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
+    
+    
+    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>说说 GPT-6.2 的使用感受吧</title>
+    <link href="https://canace.site/gpt-6-2-game-and-coding-notes/"/>
+    <id>https://canace.site/gpt-6-2-game-and-coding-notes/</id>
+    <published>2026-11-22T04:00:00.000Z</published>
+    <updated>2026-11-27T08:11:37.323Z</updated>
+    
+    
+    <summary type="html">记录用 GPT-6.2 Astra 做游戏、用 Sol 写代码的体验，包括实际工作中的执行与并发问题。</summary>
+    
+    
+    
+    <category term="AI探索" scheme="https://canace.site/categories/intelligent/"/>
+    
+    
+    <category term="AI原理" scheme="https://canace.site/tags/AI%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
   
   <entry>
     <title>一个保持 AI 生成 2D 素材一致的技巧</title>
@@ -209,6 +247,25 @@
   </entry>
   
   <entry>
+    <title>低成本用 AI 把看到的物体复刻到 3D 游戏里</title>
+    <link href="https://canace.site/ai-real-world-to-3d-game/"/>
+    <id>https://canace.site/ai-real-world-to-3d-game/</id>
+    <published>2026-09-17T04:00:00.000Z</published>
+    <updated>2026-11-27T08:11:37.323Z</updated>
+    
+    
+    <summary type="html">对比 Codex 直出、Meshy 和混元 3D 三条路线，记录从参考图、建模和动画到游戏实装的流程。</summary>
+    
+    
+    
+    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
+    
+    
+    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
+    
+  </entry>
+  
+  <entry>
     <title>Cursor 的网络协议，为什么选 HTTP/1.1 才能用 Claude</title>
     <link href="https://canace.site/http-claude/"/>
     <id>https://canace.site/http-claude/</id>
@@ -217,6 +274,44 @@
     
     
     <summary type="html">梳理 Cursor 在不同网络协议下的代理捕获机制，深入分析为什么切换协议、配置环境变量或开启 TUN 模式能解决 Claude 访问受限的问题。</summary>
+    
+    
+    
+    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
+    
+    
+    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>判断模型降智的方式</title>
+    <link href="https://canace.site/model-quality-pelican-test/"/>
+    <id>https://canace.site/model-quality-pelican-test/</id>
+    <published>2026-09-15T04:00:00.000Z</published>
+    <updated>2026-11-27T08:11:37.324Z</updated>
+    
+    
+    <summary type="html">在鹈鹕 SVG 提示词中加入一道推理题，记录一次 GPT-6 Astra 的试跑结果。</summary>
+    
+    
+    
+    <category term="AI探索" scheme="https://canace.site/categories/intelligent/"/>
+    
+    
+    <category term="AI原理" scheme="https://canace.site/tags/AI%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>程序员做游戏怕美术？先把光照、配色和雾效调好</title>
+    <link href="https://canace.site/low-poly-game-lighting-and-fog/"/>
+    <id>https://canace.site/low-poly-game-lighting-and-fog/</id>
+    <published>2026-09-09T04:00:00.000Z</published>
+    <updated>2026-11-27T08:11:37.324Z</updated>
+    
+    
+    <summary type="html">用三组同机位对比，记录低多边形场景怎样用环境光、配色、雾效和夜间灯光改善观感。</summary>
     
     
     
@@ -300,101 +395,6 @@
     
     
     <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>如何开发一个有手感的赛车游戏 Demo</title>
-    <link href="https://canace.site/fable-pixel-game-vibe-coding/"/>
-    <id>https://canace.site/fable-pixel-game-vibe-coding/</id>
-    <published>2026-08-24T06:00:00.000Z</published>
-    <updated>2026-08-25T03:50:47.346Z</updated>
-    
-    
-    <summary type="html">Reddit 上一条 Fable 像素游戏吐槽帖引出的 10 条 AI 开发准则，以及据此做出的可玩俯视赛车 demo。</summary>
-    
-    
-    
-    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
-    
-    
-    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>一轮对话 Vibe Coding 出可直接上手玩的浏览器 3D 游戏</title>
-    <link href="https://canace.site/word-2-game/"/>
-    <id>https://canace.site/word-2-game/</id>
-    <published>2026-08-20T01:34:29.000Z</published>
-    <updated>2026-08-24T02:18:23.151Z</updated>
-    
-    
-    <summary type="html">用概念图和一条完整提示词，让 Codex 一次生成可在浏览器里直接玩的 3D 武侠游戏原型。</summary>
-    
-    
-    
-    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
-    
-    
-    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>一个系统做得怎样，从来都不是技术问题</title>
-    <link href="https://canace.site/good-system/"/>
-    <id>https://canace.site/good-system/</id>
-    <published>2026-08-17T01:27:00.000Z</published>
-    <updated>2026-08-20T01:33:52.251Z</updated>
-    
-    
-    <summary type="html">从摄影选片系统的刻意不便，想到系统好不好从来不是纯技术问题，而是服务于特定场景和需求。</summary>
-    
-    
-    
-    <category term="软技能与思考" scheme="https://canace.site/categories/soft/"/>
-    
-    
-    <category term="随笔" scheme="https://canace.site/tags/essays/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>笔记本都合上了，Claude 为什么还能在手机上执行电脑上装的技能？</title>
-    <link href="https://canace.site/claude-skill-cross-device/"/>
-    <id>https://canace.site/claude-skill-cross-device/</id>
-    <published>2026-08-14T03:33:00.000Z</published>
-    <updated>2026-08-14T06:23:23.654Z</updated>
-    
-    
-    <summary type="html">记录合上电脑后仍用手机继续执行 Claude Skill 的实测，以及 Skill、云端容器与本地存储边界的理解。</summary>
-    
-    
-    
-    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
-    
-    
-    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>关于内容创作的一些思考</title>
-    <link href="https://canace.site/content-create-thinking/"/>
-    <id>https://canace.site/content-create-thinking/</id>
-    <published>2026-08-12T01:52:12.000Z</published>
-    <updated>2026-08-12T09:04:20.734Z</updated>
-    
-    
-    <summary type="html">记录我对写作压力、平台偏好以及写作与内容运营边界的思考。</summary>
-    
-    
-    
-    <category term="软技能与思考" scheme="https://canace.site/categories/soft/"/>
-    
-    
-    <category term="随笔" scheme="https://canace.site/tags/essays/"/>
     
   </entry>
   
