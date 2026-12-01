@@ -6,7 +6,7 @@
   <link href="https://canace.site/atom.xml" rel="self"/>
   
   <link href="https://canace.site/"/>
-  <updated>2026-11-27T08:11:37.323Z</updated>
+  <updated>2026-12-01T01:28:37.380Z</updated>
   <id>https://canace.site/</id>
   
   <author>
@@ -15,6 +15,25 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>一口气开太多 Agent 会话，AI 会降智吗？</title>
+    <link href="https://canace.site/agent-session-concurrency/"/>
+    <id>https://canace.site/agent-session-concurrency/</id>
+    <published>2026-12-01T01:24:00.000Z</published>
+    <updated>2026-12-01T01:28:37.380Z</updated>
+    
+    
+    <summary type="html">并发限制看的是同时发出的请求，不是开了几个会话。超出会排队，排太久才可能中断。多 Agent 很费 token，普通任务自己拆更划算。</summary>
+    
+    
+    
+    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
+    
+    
+    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
+    
+  </entry>
   
   <entry>
     <title>Claude Agent Memory 的组成与设计</title>
@@ -369,25 +388,6 @@
     
     
     <summary type="html">并行开一堆 AI 会话时验收跟不上，任务还可能互相改文件，所以按模块分批做、人负责验收，AI 最多帮着调度。</summary>
-    
-    
-    
-    <category term="AI工程化" scheme="https://canace.site/categories/AI%E5%B7%A5%E7%A8%8B%E5%8C%96/"/>
-    
-    
-    <category term="AI编程" scheme="https://canace.site/tags/AI%E7%BC%96%E7%A8%8B/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Codex Agent Harness 套壳实现自己的 AI 产品</title>
-    <link href="https://canace.site/how-can-i-use-codex-harness/"/>
-    <id>https://canace.site/how-can-i-use-codex-harness/</id>
-    <published>2026-08-26T01:17:47.000Z</published>
-    <updated>2026-08-26T02:43:29.964Z</updated>
-    
-    
-    <summary type="html">用 Codex 开源 Agent Harness 套壳做自己的 AI 产品：自建产品层与任务编排，编码执行交给 Codex。</summary>
     
     
     

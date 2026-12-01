@@ -4,6 +4,31 @@
   
     
     <entry>
+      <title>一口气开太多 Agent 会话，AI 会降智吗？</title>
+      <link href="/agent-session-concurrency/"/>
+      <url>/agent-session-concurrency/</url>
+      
+        <content type="html"><![CDATA[<p>目录：</p><ol><li><p>一口气开太多 Agent 会话，AI 会降智吗？</p></li><li><p>并发限制的是同时发出的请求，不是打开的会话数</p></li><li><p>超出的请求会排队，但排太久也可能中断</p></li><li><p>为什么 AI 工具要限制并发？算力和成本都有限</p></li></ol><p>上周在用内部 Agent 工具干活的时候，突然想到一个问题：我开了一堆会话，会不会达到了任务的并发上限，会降智或者被制裁？</p><p>因为记得之前听开发人员说过，他们做了限制，最多五个并发，眼看我的任务数量就要超了，立刻去咨询了一下。</p><p>下面是我跟开发小哥的对话。</p><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">我：想问下，咱们这个并发限制，是会把超出的排在后面去执行，还是直接做了限制的呀？刚刚在测试项目遇到一些问题，随手就输入进来了，发现有很多个，不知道会不会被限制</span><br><span class="line">agent开发人员：排队，而且是请求并发、你多个子智能体不一定同时发请求的</span><br><span class="line">我：好咧好咧，那我就放心的一波输入了</span><br><span class="line">agent开发人员：但是有时候会出现排队太长就中断的情况，一般不会。5个并发一般跑7-8个子会话不会出现问题。</span><br><span class="line">我：场景是这样的，我在测试阶段看到什么问题就直接丢给AI，一下子可能就很多，相当于把todo都交给Agent工具了，可能不止五个</span><br><span class="line">agent开发人员：并发也不是5个会话就停，只有发请求才会占用并发</span><br></pre></td></tr></table></figure><p>首先来跟大家讲讲为什么会出现这种奇葩的限制，主要原因是算力紧缺。物以稀为贵，算力紧缺的情况下，意味着他的价格也是昂贵的，比如我们公司让员工免费用 AI，支出的费用也是以百万计的，如果一味的不做限制，AI 支出可能会占成本的很大一部分。</p><p>限制任务并发，是解决算力问题的一大方案，目前很多国内外的 AI 工具都在用这套方案，比如 Codex 的并发任务上限默认是六个，Claude 是20个，超出了就可能触发限制，然后国内厂商像豆包，DeepSeek 等都有类似的一些限制。</p><p>限制任务并发不是简单的看会话窗口开了几个，要看具体在执行的任务，换句话说，我们只是问几个问题，这种一次性的读取问答的是不用考虑这个限制的，只有真正的让AI去干活，才需要考虑这个问题。</p><p>这里顺带讲一下如何经济的使用 AI，减少 token 消耗。</p><p>首先要知道让AI开多个子任务的价格是非常贵的。</p><p>Anthropic 在一篇文章里提过，他们的数据显示，agent 比普通聊天多用约 4 倍 token，多 agent 系统约多用 15 倍!</p><p>这说明token消耗分三个层级：普通聊天（一问一答）→ 单 agent（循环调用工具，约 4 倍）→ 多 agent（主 agent 派多个子 agent，约 15 倍）。</p><p>可见，让 AI 拆分任务开多任务token消耗是呈指数级的，除非任务价值高，普通的任务还是自己拆任务，开多个会话去执行比较划算。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> AI工程化 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> AI编程 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Claude Agent Memory 的组成与设计</title>
       <link href="/claude-agent-memory/"/>
       <url>/claude-agent-memory/</url>
